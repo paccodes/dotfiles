@@ -4,10 +4,6 @@ My dotfiles for [Arch Linux](https://archlinux.org/), using [BSPWM](https://gith
 
 ![dotfiles](./dotfiles.png)
 
-## Author
-
-- **Pierre-Alain Castella** - _Initial work_ - [metapho-re](https://github.com/metapho-re)
-
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
