@@ -1,0 +1,7 @@
+* {
+  blue: ${accent};
+  lightfg: var(blue);
+  lightbg: ${bg_alt};
+  background: ${bg};
+  foreground: var(blue);
+}

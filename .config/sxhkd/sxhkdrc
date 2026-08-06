@@ -19,8 +19,8 @@ super + shift + s
   terminal -m
 
 # Launch menus
-super + {x,s,m}
-  {powermenu,ssmenu,commandmenu}
+super + {x,s,m,a}
+  {powermenu,ssmenu,commandmenu,thememenu}
 
 # Lock screen
 ctrl + alt + l
@@ -113,10 +113,6 @@ super + {_,shift + }{h,j,k,l}
 # Focus the node for the given path jump
 super + {p,b,comma,period}
   bspc node -f @{parent,brother,first,second}
-
-# Focus the next/previous window in the current desktop
-super + {_,shift + }c
-  bspc node -f {next,prev}.local.!hidden.window
 
 # Focus the next/previous desktop in the current monitor
 super + bracket{left,right}

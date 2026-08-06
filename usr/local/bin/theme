@@ -1,0 +1,125 @@
+#!/bin/bash
+
+THEME_DIR="$HOME/.config/theme"
+PALETTES="$THEME_DIR/palettes"
+TEMPLATES="$THEME_DIR/templates"
+WALLPAPERS="$THEME_DIR/wallpapers"
+CURRENT="$THEME_DIR/current"
+
+RUNTIME_SLOTS=(theme_name gtk_theme border_focused border_normal border_active)
+
+declare -A TARGETS=(
+  [alacritty-colors.toml]="$HOME/.config/alacritty/colors.toml"
+  [polybar-colors]="$HOME/.config/polybar/colors"
+  [rofi-colors.rasi]="$HOME/.config/rofi/colors.rasi"
+  [dunstrc]="$HOME/.config/dunst/dunstrc"
+  [zathurarc]="$HOME/.config/zathura/zathurarc"
+)
+
+die() {
+  printf '%s\n' "$1" >&2
+  exit 1
+}
+
+usage() {
+  printf '%s\n' \
+    'Usage:' \
+    '  theme             print the active theme' \
+    '  theme NAME        switch to NAME' \
+    '  theme -l, --list  list available themes' \
+    '  theme -h, --help  show this help'
+}
+
+list() {
+  local palettes=("$PALETTES"/*.sh) palette
+
+  [[ -e "${palettes[0]}" ]] || die "No palettes in $PALETTES"
+
+  for palette in "${palettes[@]}"; do
+    palette="${palette##*/}"
+    printf '%s\n' "${palette%.sh}"
+  done
+}
+
+current() {
+  [[ -L "$CURRENT" ]] || die "No theme is active. Run: theme $(list | head -1)"
+  basename "$(readlink -f "$CURRENT")" .sh
+}
+
+render() {
+  local format="" slots ref name value template src dest
+
+  mapfile -t slots < <(grep -hoE '\$\{[a-z_]+\}' "$TEMPLATES"/* | tr -d '${}' | sort -u)
+
+  for ref in "${RUNTIME_SLOTS[@]}" "${slots[@]}"; do
+    name="${ref#x_}"
+    value="${!name}"
+    [[ -n "$value" ]] || die "Palette does not define \$$name"
+    [[ "$ref" == x_* ]] && export "$ref=0x${value#\#}"
+    format+="\$$ref "
+  done
+
+  for template in "${!TARGETS[@]}"; do
+    src="$TEMPLATES/$template"
+    dest="${TARGETS[$template]}"
+    [[ -f "$src" ]] || die "Missing template: $src"
+    mkdir -p "$(dirname "$dest")"
+    envsubst "$format" < "$src" > "$dest"
+  done
+}
+
+reload() {
+  [[ -x "$HOME/.config/polybar/launch.sh" ]] && "$HOME/.config/polybar/launch.sh"
+
+  if command -v bspc > /dev/null && bspc wm -g > /dev/null 2>&1; then
+    bspc config focused_border_color "$border_focused"
+    bspc config normal_border_color "$border_normal"
+    bspc config active_border_color "$border_active"
+  fi
+
+  if command -v dunst > /dev/null; then
+    killall dunst 2> /dev/null
+    setsid dunst -config "$HOME/.config/dunst/dunstrc" > /dev/null 2>&1 < /dev/null &
+  fi
+
+  bash "$HOME/.config/feh/fehbg"
+
+  [[ -f "$HOME/.config/gtk-3.0/settings.ini" ]] &&
+    sed -i "s/^gtk-theme-name=.*/gtk-theme-name=$gtk_theme/" "$HOME/.config/gtk-3.0/settings.ini"
+  [[ -f "$HOME/.gtkrc-2.0" ]] &&
+    sed -i "s/^gtk-theme-name=.*/gtk-theme-name=\"$gtk_theme\"/" "$HOME/.gtkrc-2.0"
+
+  return 0
+}
+
+apply() {
+  local name="$1"
+
+  [[ -f "$PALETTES/$name.sh" ]] || die "No such theme: $name. Available: $(list | tr '\n' ' ')"
+  [[ -f "$WALLPAPERS/$name.png" ]] || die "No wallpaper for $name in $WALLPAPERS"
+
+  ln -sfn "$PALETTES/$name.sh" "$CURRENT"
+
+  set -a
+  . "$CURRENT"
+  set +a
+
+  render
+
+  if [[ -z "$DISPLAY" ]]; then
+    printf 'Switched to %s. Log in to X to apply it.\n' "$theme_name"
+    return 0
+  fi
+
+  reload
+  sleep 0.5
+  notify-send "Theme" "Switched to $theme_name"
+}
+
+case "$1" in
+  "") current ;;
+  -l | --list) list ;;
+  -h | --help) usage ;;
+  -*) die "Unknown option: $1" ;;
+  *) apply "$1" ;;
+esac

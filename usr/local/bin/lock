@@ -1,10 +1,12 @@
 #!/bin/bash
 
-BG="#1F1F28"
-FG="#7E9CD8"
+. "$HOME/.config/theme/current"
 
-RED="#E46876"
-YELLOW="#E6C384"
+BG="$bg"
+FG="$accent"
+
+RED="$error"
+YELLOW="$warn"
 
 i3lock \
 --color="${BG}D9" \

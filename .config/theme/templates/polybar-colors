@@ -1,0 +1,12 @@
+[colors]
+
+background = ${bg}
+foreground = ${fg}
+bg1 = ${bg_alt}
+purple = ${ui_purple}
+blue = ${ui_blue}
+aqua = ${ui_aqua}
+green = ${ui_green}
+yellow = ${ui_yellow}
+red = ${ui_red}
+orange = ${ui_orange}

@@ -1,0 +1,37 @@
+set default-bg "${bg}"
+set default-fg "${fg}"
+
+set completion-bg "${bg_panel}"
+set completion-fg "${fg}"
+set completion-highlight-bg "${bg_hl}"
+set completion-highlight-fg "${fg}"
+set completion-group-bg "${bg_panel}"
+set completion-group-fg "${accent}"
+
+set statusbar-bg "${bg_panel}"
+set statusbar-fg "${fg}"
+
+set notification-bg "${bg_panel}"
+set notification-fg "${fg}"
+set notification-error-bg "${bg_panel}"
+set notification-error-fg "${error}"
+set notification-warning-bg "${bg_panel}"
+set notification-warning-fg "${warn}"
+
+set inputbar-bg "${bg_panel}"
+set inputbar-fg "${fg}"
+
+set recolor-lightcolor "${bg}"
+set recolor-darkcolor "${fg}"
+
+set index-bg "${bg}"
+set index-fg "${fg}"
+set index-active-bg "${bg_panel}"
+set index-active-fg "${fg}"
+
+set render-loading-bg "${bg}"
+set render-loading-fg "${fg}"
+
+set highlight-color "${bg_hl}"
+set highlight-fg "${highlight}"
+set highlight-active-color "${highlight}"

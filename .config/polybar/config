@@ -21,7 +21,7 @@ background = ${colors.background}
 foreground = ${colors.foreground}
 
 line-size = 2
-line-color = ${colors.crystalBlue}
+line-color = ${colors.blue}
 
 wm-restack = bspwm
 

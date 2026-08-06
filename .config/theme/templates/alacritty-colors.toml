@@ -1,0 +1,35 @@
+[colors.primary]
+background = "${x_bg}"
+foreground = "${x_fg}"
+
+[colors.normal]
+black = "${x_black}"
+red = "${x_red}"
+green = "${x_green}"
+yellow = "${x_yellow}"
+blue = "${x_blue}"
+magenta = "${x_magenta}"
+cyan = "${x_cyan}"
+white = "${x_white}"
+
+[colors.bright]
+black = "${x_br_black}"
+red = "${x_br_red}"
+green = "${x_br_green}"
+yellow = "${x_br_yellow}"
+blue = "${x_br_blue}"
+magenta = "${x_br_magenta}"
+cyan = "${x_br_cyan}"
+white = "${x_br_white}"
+
+[colors.selection]
+background = "${x_bg_sel}"
+foreground = "${x_fg_sel}"
+
+[[colors.indexed_colors]]
+color = "${x_orange}"
+index = 16
+
+[[colors.indexed_colors]]
+color = "${x_br_orange}"
+index = 17

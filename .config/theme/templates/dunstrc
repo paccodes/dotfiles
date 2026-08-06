@@ -12,19 +12,19 @@ min_icon_size = 24
 corner_radius = 10
 
 [urgency_low]
-background = "#1f1f28"
-foreground = "#dcd7ba"
-frame_color = "#7e9cd8"
+background = "${bg}"
+foreground = "${fg}"
+frame_color = "${accent}"
 timeout = 4
 
 [urgency_normal]
-background = "#1f1f28"
-foreground = "#dcd7ba"
-frame_color = "#7e9cd8"
+background = "${bg}"
+foreground = "${fg}"
+frame_color = "${accent}"
 timeout = 4
 
 [urgency_critical]
-background = "#1f1f28"
-foreground = "#dcd7ba"
-frame_color = "#e46876"
+background = "${bg}"
+foreground = "${fg}"
+frame_color = "${error}"
 timeout = 4

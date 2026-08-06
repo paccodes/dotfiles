@@ -1,10 +1,7 @@
+@import "colors.rasi"
+
 * {
   font: "JetBrainsMono Nerd Font 10";
-  blue: #7e9cd8;
-  lightfg: var(blue);
-  lightbg: #363646;
-  background: #1f1f28;
-  foreground: var(blue);
 }
 
 window {

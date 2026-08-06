@@ -12,9 +12,14 @@ bspc config border_width 4
 bspc config window_gap 10
 bspc config split_ratio 0.50
 
-bspc config focused_border_color "#7e9cd8"
-bspc config normal_border_color "#54546d"
-bspc config active_border_color "#98bb6c"
+# Load the active colour scheme
+if [ -e "$HOME/.config/theme/current" ]; then
+  . "$HOME/.config/theme/current"
+
+  bspc config focused_border_color "$border_focused"
+  bspc config normal_border_color "$border_normal"
+  bspc config active_border_color "$border_active"
+fi
 
 bspc config borderless_monocle true
 bspc config gapless_monocle true

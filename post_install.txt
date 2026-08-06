@@ -1,9 +1,16 @@
-# LXAppearance: set widget to Kanagawa and icon theme to Papirus-Dark
+# LXAppearance: set icon theme to Papirus-Dark
 
-# Code: install Kanagawa Flavors (Wave) and Material Icon Theme
+# Code: install
+  - Gruvbox Theme (Dark Medium) by jdinhlife
+  - Kanagawa Flavors (Wave) by paccodes
+  - Material Icon Theme by Philipp Kief
 
-# Firefox: go to Settings > Extensions & Themes > Themes and install kanagawa_theme by AC
+# Firefox: go to Settings > Extensions & Themes > Themes and install
+  - Gruvbox Dark Theme by calvinchd
+  - Kanagawa by jona
 
-# Chromium: go to Extensions > Visit Chrome Web Store and install Kanagawa
+# Chromium: go to Extensions > Visit Chrome Web Store and install
+  - Gruvbox Theme by anonymous
+  - Kanagawa by jschillem
 
 # GIMP: go to Edit > Preferences > Theme and select System theme

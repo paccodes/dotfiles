@@ -1,3 +1,5 @@
 #!/bin/sh
 
-feh --no-fehbg --bg-scale "$HOME/.config/feh/wallpaper.png"
+. "$HOME/.config/theme/current"
+
+feh --no-fehbg --bg-scale "$HOME/.config/theme/wallpapers/$theme_name.png"

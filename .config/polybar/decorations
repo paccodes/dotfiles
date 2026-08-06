@@ -16,7 +16,7 @@ type = custom/text
 
 content = "%{T3}%{T-}"
 content-background = ${colors.background}
-content-foreground = ${colors.sumiInk3}
+content-foreground = ${colors.bg1}
 
 ;; _-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_-_
 
@@ -26,4 +26,4 @@ type = custom/text
 
 content = "%{T3}%{T-}"
 content-background = ${colors.background}
-content-foreground = ${colors.sumiInk3}
+content-foreground = ${colors.bg1}

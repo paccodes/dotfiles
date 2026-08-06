@@ -4554,7 +4554,7 @@ button.suggested-action:hover {
 }
 
 button.suggested-action:checked {
-  background-color: rgba(113, 124, 124, 0.961);
+  background-color: rgba(114, 113, 105, 0.961);
 }
 
 button.suggested-action:checked:hover {
@@ -4598,7 +4598,7 @@ button.destructive-action:disabled {
 button.destructive-action:hover {
   box-shadow: inset 0 0 0 9999px transparent,
     0 2px 2.4px -1px rgba(228, 104, 118, 0.2),
-    0 4px 3px 0 rgba(228, 104, 118, 0.14), 0 1px 6px 0 rgba(242, 139, 130, 0.12);
+    0 4px 3px 0 rgba(228, 104, 118, 0.14), 0 1px 6px 0 rgba(228, 104, 118, 0.12);
 }
 
 button.destructive-action:checked {
@@ -10210,7 +10210,7 @@ window.background.csd.unified.fullscreen > decoration-overlay {
   > widget
   > radiobutton
   > radio:not(:checked):not(:indeterminate) {
-  color: #717c7c;
+  color: #727169;
 }
 
 #MozillaGtkWidget
@@ -10229,7 +10229,7 @@ window.background.csd.unified.fullscreen > decoration-overlay {
   > widget
   > radiobutton
   > radio:not(:checked):not(:indeterminate):active {
-  color: #717c7c;
+  color: #727169;
 }
 
 #MozillaGtkWidget
@@ -10240,7 +10240,7 @@ window.background.csd.unified.fullscreen > decoration-overlay {
   > widget
   > radiobutton
   > radio:not(:checked):not(:indeterminate):disabled {
-  color: rgba(113, 124, 124, 0.5);
+  color: rgba(114, 113, 105, 0.5);
 }
 
 #MozillaGtkWidget menu {
