@@ -3,14 +3,17 @@
 # Code: install
   - Gruvbox Theme (Dark Medium) by jdinhlife
   - Kanagawa Flavors (Wave) by paccodes
+  - Tokyo Night (Storm) by enkia
   - Material Icon Theme by Philipp Kief
 
 # Firefox: go to Settings > Extensions & Themes > Themes and install
   - Gruvbox Dark Theme by calvinchd
   - Kanagawa by jona
+  - Tokyo Night Storm by kasetonix
 
 # Chromium: go to Extensions > Visit Chrome Web Store and install
   - Gruvbox Theme by anonymous
   - Kanagawa by jschillem
+  - Tokyo Night Storm by talohana
 
 # GIMP: go to Edit > Preferences > Theme and select System theme

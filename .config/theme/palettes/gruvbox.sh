@@ -1,6 +1,7 @@
 # Gruvbox Dark (Medium) — https://github.com/morhetz/gruvbox
 
 theme_name="gruvbox"
+display_name="Gruvbox"
 gtk_theme="Gruvbox"
 
 # Terminal — normal

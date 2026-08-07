@@ -1,6 +1,7 @@
 # Kanagawa Wave — https://github.com/rebelot/kanagawa.nvim
 
 theme_name="kanagawa"
+display_name="Kanagawa"
 gtk_theme="Kanagawa"
 
 # Terminal — normal

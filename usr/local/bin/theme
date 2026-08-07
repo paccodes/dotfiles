@@ -107,13 +107,13 @@ apply() {
   render
 
   if [[ -z "$DISPLAY" ]]; then
-    printf 'Switched to %s. Log in to X to apply it.\n' "$theme_name"
+    printf 'Switched to %s. Log in to X to apply it.\n' "${display_name:-$theme_name}"
     return 0
   fi
 
   reload
   sleep 0.5
-  notify-send "Theme" "Switched to $theme_name"
+  notify-send "Theme" "Switched to ${display_name:-$theme_name}"
 }
 
 case "$1" in

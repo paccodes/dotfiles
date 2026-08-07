@@ -2,13 +2,16 @@
 
 [[ -z "$DISPLAY" ]] && exit 1
 
+PALETTES="$HOME/.config/theme/palettes"
+
 mapfile -t themes < <(theme --list)
 [[ "${#themes[@]}" -eq 0 ]] && exit 1
 
 active=$(theme 2> /dev/null)
 
 for i in "${!themes[@]}"; do
-  entry="$i: ${themes[$i]^}"
+  label=$(. "$PALETTES/${themes[$i]}.sh" 2> /dev/null; printf '%s' "$display_name")
+  entry="$i: ${label:-${themes[$i]^}}"
   [[ "${themes[$i]}" == "$active" ]] && entry+=" "
   entries+=("$entry")
 done
