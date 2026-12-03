@@ -20,7 +20,7 @@ My dotfiles for [Arch Linux](https://archlinux.org/), using [BSPWM](https://gith
 | `.config/zathura/`   | Document viewer (generated)                                               |
 | `.config/feh/`       | Wallpaper restore, resolved from the active theme                         |
 | `.config/theme/`     | Palettes, wallpapers and templates the theme switcher reads               |
-| `.themes/`           | Gruvbox, Kanagawa and Tokyo Night GTK 2/3 widget themes                   |
+| `.themes/`           | Gruvbox, Kanagawa, Samarkand and Tokyo Night GTK 2/3 widget themes        |
 | `usr/local/bin/`     | Scripts everything else calls                                             |
 | `usr/share/fonts/`   | Iosevka Nerd Font, used by the bar                                        |
 | `install.txt`        | Arch installation guide, step by step and start to finish                 |
@@ -33,8 +33,9 @@ starts X on login to tty1.
 
 ## Themes
 
-Three colour schemes ship here, [Gruvbox](https://github.com/morhetz/gruvbox),
-[Kanagawa](https://github.com/rebelot/kanagawa.nvim) and
+Four colour schemes ship here, [Gruvbox](https://github.com/morhetz/gruvbox),
+[Kanagawa](https://github.com/rebelot/kanagawa.nvim),
+[Samarkand](https://github.com/paccodes/samarkand-vscode-theme) (Night) and
 [Tokyo Night](https://github.com/folke/tokyonight.nvim). Switch between them
 with `super + a`, or from a shell:
 

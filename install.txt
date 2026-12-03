@@ -124,7 +124,7 @@ sudo cp -r /mnt/dotfiles/usr/local/bin/* /usr/local/bin/
 sudo cp /mnt/dotfiles/usr/share/fonts/TTF/iosevka_nerd_font.ttf /usr/share/fonts/TTF/
 
 # Generate the colour scheme
-theme [gruvbox|kanagawa|tokyonight]
+theme [gruvbox|kanagawa|samarkand|tokyonight]
 
 # Reboot
 reboot
